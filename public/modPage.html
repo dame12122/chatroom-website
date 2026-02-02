@@ -1,0 +1,96 @@
+<html>
+    <head>
+        <title>Global Nonsense Chatroom - moderator</title>
+        
+        <link rel="stylesheet" href="style.css">
+    
+        <style>p {width:400px !important; margin:auto}</style>
+    </head>
+    <body>
+        <nav>
+            <a href="chat.html" class="nav_item">Chat</a>
+            <a href="help.html" class="nav_item">Help</a>
+            <a href="rules.html" class="nav_item">Rules</a>
+            <a href="mod.html" class="nav_item" id="active">Mod</a>
+        </nav>
+
+        <div id="container">
+            <div>
+                <span>Add blacklisted word:</span>
+                <br>
+                <input id="word" type="text" placeholder="blacklisted word">
+                <input type="submit" onclick="blacklistWord()">
+            </div>
+
+            <h1>Reports</h1>
+
+            <div>
+                <span style="font-size:25px">Spam reports:</span>
+                <br>
+                <p id="spam"></p>
+            </div>
+        </div>
+
+        <script>
+            // Convert to 32bit integer
+            const stringToHash = string => { 
+            	var hash = 0; 
+
+                if (string.length == 0) return hash; 
+
+                for (i = 0; i < string.length; i++) { 
+                    char = string.charCodeAt(i); 
+                    hash = ((hash << 5) - hash) + char; 
+                    hash = hash & hash; 
+                 } 
+
+                 return hash; 
+            }
+
+            const deleteMsg = (el, index) => {
+                el.style.display = "none";
+                fetch("/delMsg", {
+                    "method" : "POST",
+                    "headers" : {"Content-Type" : "application/json"},
+                    "body" : JSON.stringify({
+                                msgIndex : index, 
+                                pass : localStorage.getItem("mod_pass") 
+                             })
+                });
+            }
+
+            onload = () => {
+                fetch("reports.json")
+                    .then(txt => {return txt.text()})
+                    .then(data => {
+                        data = JSON.parse(data);
+                        data.spam.forEach(el => {
+                            spam.innerHTML += `
+                                                <div class="spamReport">
+                                                    ${el.reportMsg}${el.msgNum} <br>
+                                                    <button onclick="deleteMsg(this.parentElement, ${el.msgNum})">
+                                                        delete the spammed message
+                                                    </button>
+                                                </div> 
+                                              `;
+                        });
+                    });
+            }
+
+            if (stringToHash(localStorage.getItem("mod_pass")) != modpass) {
+                container.innerHTML = "<p class='error'>Incorrect password</p>";          
+            }
+
+            var blacklistWord = ()=> {
+                fetch("/blacklistWord", {
+                    "method" : "POST",
+                    "headers" : {"Content-Type" : "application/json"},
+                    "body" : JSON.stringify({
+                                blacklistW : word.value,
+                                pass : localStorage.getItem("mod_pass") 
+                             })
+                });
+            }
+        </script>
+    </body>
+</html>

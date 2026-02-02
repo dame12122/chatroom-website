@@ -1,0 +1,28 @@
+<html>
+    <head>
+        <title>The Chatroom</title>
+        <link rel="stylesheet" href="style.css">
+    </head>
+    <body>
+        <nav>
+            <a href="chat.html" class="nav_item" id="active">Chat</a>
+            <a href="help.html" class="nav_item">Help</a>
+            <a href="rules.html" class="nav_item">Rules</a>
+            <a href="mod.html" class="nav_item">Mod</a>
+        </nav>
+
+        <h1 class="title">The <span id="changeColEl">Chat</span> room</h1>
+
+        <div id="msgs">Be the first to write something!</div>
+        <div id="online">...</div>
+        <div id="slowMode">...</div>
+
+        <form id="form" method="POST" action="/chat">
+            <input maxlength="10" required type="text" name="nick" id="nick" autocomplete="off" placeholder="Your nickname...">
+            <input required name="msg" id="msg" type="text" autofocus="focus" onfocus="this.select()" placeholder="Type your message in here..." autocomplete="off">
+            <input type="submit">
+        </form>
+
+        <script src="script.js"></script>
+    </body>
+</html>

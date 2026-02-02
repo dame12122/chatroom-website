@@ -1,0 +1,31 @@
+<html>
+    <head>
+        <title>Global Nonsense Chatroom - moderator</title>
+        
+        <link rel="stylesheet" href="style.css">
+    
+        <style>p {width:400px !important; margin:auto}</style>
+    </head>
+    <body>
+        <nav>
+            <a href="chat.html" class="nav_item">Chat</a>
+            <a href="help.html" class="nav_item">Help</a>
+            <a href="rules.html" class="nav_item">Rules</a>
+            <a href="mod.html" class="nav_item" id="active">Mod</a>
+        </nav>
+
+        <div>
+            <span>Enter the moderator password:</span>
+            <br>
+            <input type="password" id="pass" required placeholder="Moderator password here">
+            <input type="submit" onclick="testPass()">
+        </div>
+
+        <script>
+            var testPass = ()=> {
+                localStorage.setItem("mod_pass", pass.value);
+                location.href = "modPage.html";
+            }
+        </script>
+    </body>
+</html>

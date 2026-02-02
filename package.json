@@ -1,0 +1,19 @@
+{
+  "name": "global-chatroom",
+  "version": "1.0.0",
+  "description": "A real-time global chatroom application with moderation features and HTML-styled messaging",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "node index.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": ["chat", "realtime", "moderation", "express", "socket"],
+  "author": "Your Name",
+  "license": "GPL-3.0-or-later",
+  "dependencies": {
+    "bad-words": "^3.0.3",
+    "body-parser": "^1.19.0",
+    "express": "^4.17.1"
+  }
+}
